@@ -4,7 +4,7 @@
  * A2A agent card, bridge actions, and secret hygiene.
  */
 
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
@@ -43,6 +43,19 @@ async function main() {
   }
   if (!a2a.openAgenticWeb?.manifest) {
     errors.push(".well-known/agent-card.json missing openAgenticWeb metadata.");
+  } else {
+    for (const key of ["manifest", "network", "bridge"]) {
+      const relTarget = a2a.openAgenticWeb[key];
+      if (typeof relTarget !== "string") {
+        errors.push(`.well-known/agent-card.json missing openAgenticWeb.${key}.`);
+        continue;
+      }
+      try {
+        await access(path.resolve(ROOT, ".well-known", relTarget));
+      } catch {
+        errors.push(`.well-known/agent-card.json openAgenticWeb.${key} (${relTarget}) does not resolve to an existing file.`);
+      }
+    }
   }
   if (nsdeploy.exports?.[0]?.network !== "outage_bench" || nsdeployAgent.front_man !== "sla_concierge") {
     errors.push(".well-known/nsdeploy discovery files do not match manifest.");

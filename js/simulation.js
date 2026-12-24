@@ -11,10 +11,10 @@ import { App } from "./app.js";
 import { renderTopologySvg } from "./telemetry-viz.js";
 
 const ARTIFACT_PATHS = {
-  manifest: "./agent-manifest.json",
-  network: "./outage_bench.network.json",
-  a2a: "./.well-known/agent-card.json",
-  bridge: "./bridge/bridge-actions.js",
+  manifest: { label: "./agent-manifest.json", url: new URL("../agent-manifest.json", import.meta.url).href },
+  network: { label: "./outage_bench.network.json", url: new URL("../outage_bench.network.json", import.meta.url).href },
+  a2a: { label: "./.well-known/agent-card.json", url: new URL("../.well-known/agent-card.json", import.meta.url).href },
+  bridge: { label: "./bridge/bridge-actions.js", url: new URL("../bridge/bridge-actions.js", import.meta.url).href },
 };
 
 class ProtocolObservatory {
@@ -36,17 +36,18 @@ class ProtocolObservatory {
     }
 
     async function loadArtifact(key) {
-      if (!codeBox || !ARTIFACT_PATHS[key]) return;
+      const entry = ARTIFACT_PATHS[key];
+      if (!codeBox || !entry) return;
       for (const btn of tabButtons) {
         btn.classList.toggle("active", btn.dataset.artifactTab === key);
       }
-      codeBox.textContent = `Loading ${ARTIFACT_PATHS[key]}…`;
+      codeBox.textContent = `Loading ${entry.label}…`;
       try {
-        const res = await fetch(ARTIFACT_PATHS[key]);
+        const res = await fetch(entry.url);
         const text = await res.text();
         codeBox.textContent = text;
       } catch (err) {
-        codeBox.textContent = `Could not load ${ARTIFACT_PATHS[key]}: ${err.message}`;
+        codeBox.textContent = `Could not load ${entry.label}: ${err.message}`;
       }
     }
 
@@ -58,7 +59,7 @@ class ProtocolObservatory {
     }
 
     copyNetBtn?.addEventListener("click", async () => {
-      const netUrl = new URL("./outage_bench", document.URL).href;
+      const netUrl = new URL("../outage_bench", import.meta.url).href;
       try {
         await navigator.clipboard.writeText(netUrl);
         copyNetBtn.textContent = "Copied Network URL";
@@ -80,9 +81,17 @@ class ProtocolObservatory {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const appendStep = (badge, actor, text, kind = "info") => {
         if (!simLog) return;
+        const safeKind = ["info", "ok", "warn"].includes(kind) ? kind : "info";
         const li = document.createElement("li");
-        li.className = `sim-step sim-${kind}`;
-        li.innerHTML = `<span class="sim-badge mono">${badge}</span><strong>${actor}</strong><span>${text}</span>`;
+        li.className = `sim-step sim-${safeKind}`;
+        const badgeEl = document.createElement("span");
+        badgeEl.className = "sim-badge mono";
+        badgeEl.textContent = String(badge ?? "");
+        const actorEl = document.createElement("strong");
+        actorEl.textContent = String(actor ?? "");
+        const textEl = document.createElement("span");
+        textEl.textContent = String(text ?? "");
+        li.append(badgeEl, actorEl, textEl);
         simLog.append(li);
         simLog.scrollTop = simLog.scrollHeight;
       };

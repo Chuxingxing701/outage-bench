@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
@@ -71,6 +71,11 @@ test("discovery artifacts (.well-known, agent-mcp.json, links.json, bridge) are 
   assert.equal(nsdeploy.exports[0].front_man, "sla_concierge");
   assert.equal(nsdeployAgent.front_man, "sla_concierge");
   assert.equal(a2a.openAgenticWeb.frontAgent, "sla_concierge");
+  for (const key of ["manifest", "network", "bridge"]) {
+    const resolved = path.resolve(ROOT, ".well-known", a2a.openAgenticWeb[key]);
+    await access(resolved);
+  }
+  await access(path.join(ROOT, ".nojekyll"));
   assert.equal(mcp.network, "outage_bench");
   assert.equal(links.version, 1);
   assert.equal(bridgeManifest.actions.module, "./bridge-actions.js");

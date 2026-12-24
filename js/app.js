@@ -599,17 +599,34 @@ export class App {
               ? "EXCLUDED · MAINT"
               : "EXCLUDED · FORCE MAJ.";
 
-          li.innerHTML = `
-            <div class="event-row-main">
-              <div class="event-row-top">
-                <span class="event-badge">${badgeLabel}</span>
-                <strong>${escapeHtml(evt.title)}</strong>
-                <span class="mono event-dur">${evt.durationMinutes} min</span>
-              </div>
-              <div class="event-meta mono">${escapeHtml(evt.startIso)} → ${escapeHtml(evt.endIso)}</div>
-              ${evt.evidenceRef ? `<div class="event-ref">Source: ${escapeHtml(evt.evidenceRef)}</div>` : ""}
-            </div>
-          `;
+          const mainDiv = document.createElement("div");
+          mainDiv.className = "event-row-main";
+
+          const topDiv = document.createElement("div");
+          topDiv.className = "event-row-top";
+          const badgeSpan = document.createElement("span");
+          badgeSpan.className = "event-badge";
+          badgeSpan.textContent = badgeLabel;
+          const titleStrong = document.createElement("strong");
+          titleStrong.textContent = evt.title;
+          const durSpan = document.createElement("span");
+          durSpan.className = "mono event-dur";
+          durSpan.textContent = `${evt.durationMinutes} min`;
+          topDiv.append(badgeSpan, titleStrong, durSpan);
+
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "event-meta mono";
+          metaDiv.textContent = `${evt.startIso} → ${evt.endIso}`;
+          mainDiv.append(topDiv, metaDiv);
+
+          if (evt.evidenceRef) {
+            const refDiv = document.createElement("div");
+            refDiv.className = "event-ref";
+            refDiv.textContent = `Source: ${evt.evidenceRef}`;
+            mainDiv.append(refDiv);
+          }
+
+          li.append(mainDiv);
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "icon-btn";
@@ -705,7 +722,8 @@ function escapeHtml(text) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 if (typeof document !== "undefined") {

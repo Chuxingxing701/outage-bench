@@ -10,6 +10,7 @@ import {
   inspectPeerEgress,
 } from "../js/sla-engine.js";
 import { PRESET_SCENARIOS, SLA_PROVIDERS } from "../js/sla-catalog.js";
+import { renderTimelineSvg } from "../js/telemetry-viz.js";
 
 test("parseBillingMonth handles 30-day, 31-day, and leap February months accurately", () => {
   const nov = parseBillingMonth("2026-11");
@@ -105,10 +106,31 @@ test("inspectPeerEgress blocks private vault data, emails, and API key patterns"
   const vault = { monthlySpendUsd: 18500, accountMask: "AWS-ACCT-****-4821" };
   const leaky = inspectPeerEgress("Check AWS rate for AWS-ACCT-4821 spending $18500 contact ops@acme.com", vault);
   assert.equal(leaky.safe, false);
+  assert.ok(leaky.blockedPatterns.includes("account_reference_token"));
   assert.ok(leaky.blockedPatterns.includes("exact_monthly_spend_usd"));
   assert.ok(leaky.blockedPatterns.includes("email_address"));
 
   const clean = inspectPeerEgress("What are the public compute hourly rates for AWS EC2 us-east-1?", vault);
   assert.equal(clean.safe, true);
   assert.deepEqual(clean.blockedPatterns, []);
+});
+
+test("renderTimelineSvg escapes hostile HTML/XML characters in incident titles", () => {
+  const audit = evaluateSlaAudit({
+    providerId: "aws-ec2",
+    billingMonth: "2026-11",
+    events: [
+      {
+        title: `"><script>alert('xss')</script><img src=x onerror=alert(1)>`,
+        startIso: "2026-11-10T01:00:00Z",
+        endIso: "2026-11-10T02:00:00Z",
+        classification: "qualifying_outage",
+      },
+    ],
+  });
+  assert.equal(audit.ok, true);
+  const svg = renderTimelineSvg(audit);
+  assert.equal(svg.includes("<script>"), false);
+  assert.equal(svg.includes("<img"), false);
+  assert.ok(svg.includes("&lt;script&gt;"));
 });

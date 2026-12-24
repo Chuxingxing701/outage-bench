@@ -44,6 +44,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.page-shell code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hair);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
 a {
   color: var(--brand-primary);
   text-decoration: none;

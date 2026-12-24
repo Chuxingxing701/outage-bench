@@ -103,11 +103,11 @@ node <agentic-web>/conformance/check_site.mjs http://127.0.0.1:8080/ --local-sit
 
 ## Static Deployment (HTTPS + CORS Ready)
 
-OutageBench requires **no backend database, no Docker container, and no server-side LLM proxy**. Ready-to-use CORS header configs are included for:
+OutageBench requires **no backend database, no Docker container, and no server-side LLM proxy**. **Deploying to an origin root domain (Vercel or Cloudflare Pages / Netlify) is strongly recommended** so both `/.well-known/agent-card.json` (A2A standard origin-root path) and custom security/CORS headers (`Access-Control-Allow-Origin: *`, `bridge/*` `Content-Security-Policy: frame-ancestors *`, main page `X-Frame-Options: SAMEORIGIN`) apply in full:
 
-- **Vercel:** `vercel.json` (run `vercel --prod` in this directory)
-- **Cloudflare Pages / Netlify:** `_headers` (publish this directory as the static root)
-- **GitHub Pages:** Serves static files with `Access-Control-Allow-Origin: *` automatically.
+- **Vercel (Recommended):** Uses `vercel.json` automatically (`vercel --prod` from this directory → `https://<project>.vercel.app/`).
+- **Cloudflare Pages / Netlify (Recommended):** Uses `_headers` automatically when publishing this directory as the static root.
+- **GitHub Pages (Caveats for project subpaths):** All app paths are relative and `.nojekyll` is included so `.well-known/` is not stripped by Jekyll. However, GitHub Pages ignores `vercel.json` / `_headers` and hosts non-root repos under a subpath (`https://<user>.github.io/<repo>/`), where `/.well-known/agent-card.json` is not at origin root and cross-site callers must use `https://<user>.github.io/<repo>/outage_bench` (not `/outage_bench`). If using GitHub Pages, prefer a root `<user>.github.io` repo or use Vercel / Cloudflare Pages.
 
 ---
 

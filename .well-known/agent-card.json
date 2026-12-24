@@ -12,10 +12,10 @@
   "defaultOutputModes": ["text/markdown", "application/json"],
   "openAgenticWeb": {
     "specProfile": "MVP-0.3",
-    "manifest": "./agent-manifest.json",
-    "network": "./outage_bench.network.json",
+    "manifest": "../agent-manifest.json",
+    "network": "../outage_bench.network.json",
     "frontAgent": "sla_concierge",
-    "bridge": "./bridge/action-bridge.html",
+    "bridge": "../bridge/action-bridge.html",
     "sharedReadActions": [
       "get_workbench_state",
       "calculate_sla_credit",

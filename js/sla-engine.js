@@ -468,8 +468,16 @@ export function inspectPeerEgress(text, privateVault = {}) {
   const lower = sample.toLowerCase();
 
   if (privateVault.accountMask && privateVault.accountMask.length >= 4) {
-    const clean = privateVault.accountMask.replace(/\*/g, "").trim();
-    if (clean.length >= 4 && lower.includes(clean.toLowerCase())) {
+    const rawMask = String(privateVault.accountMask).trim().toLowerCase();
+    const collapsed = rawMask.replace(/\*+/g, "").replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
+    const numericTokens = rawMask
+      .split(/[^a-z0-9]+/)
+      .filter((tok) => tok.length >= 4 && /\d/.test(tok));
+    const matchedAccount =
+      lower.includes(rawMask) ||
+      (collapsed.length >= 4 && lower.includes(collapsed)) ||
+      numericTokens.some((tok) => lower.includes(tok));
+    if (matchedAccount) {
       blockedPatterns.push("account_reference_token");
     }
   }

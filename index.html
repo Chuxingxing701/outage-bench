@@ -56,11 +56,11 @@
         </div>
         <div class="spec-chip">
           <span class="spec-k mono">OPEN BRIDGE</span>
-          <span class="spec-v">3 Public Read Actions (`*`)</span>
+          <span class="spec-v">3 Public Read Actions (<code>*</code>)</span>
         </div>
         <div class="spec-chip">
           <span class="spec-k mono">PRIVACY</span>
-          <span class="spec-v">Deny-by-Default `sly_data`</span>
+          <span class="spec-v">Deny-by-Default <code>sly_data</code></span>
         </div>
       </div>
     </section>
@@ -231,7 +231,7 @@
           <div class="sim-head">
             <div>
               <h3>Guided Agent Walkthrough</h3>
-              <p class="muted-note">Local deterministic simulation (no LLM key required) showing tool grounding, `sly_data` egress blocking, peer consent, and SHA-256 sealing.</p>
+              <p class="muted-note">Local deterministic simulation (no LLM key required) showing tool grounding, <code>sly_data</code> egress blocking, peer consent, and SHA-256 sealing.</p>
             </div>
             <button type="button" id="btn-guided-sim" class="btn-primary">Play Guided Walkthrough</button>
           </div>
@@ -257,7 +257,7 @@
         <div class="interop-card">
           <h3>Call OutageBench From Your Agent Site</h3>
           <p class="muted-note">
-            Any Open Agentic Website can invoke OutageBench's public read-only SLA engine (`get_workbench_state`, `calculate_sla_credit`, `compare_provider_slas`) through our CORS-enabled action bridge (`callerOrigins: ["*"]`). Private vault data is never exposed to the bridge.
+            Any Open Agentic Website can invoke OutageBench's public read-only SLA engine (<code>get_workbench_state</code>, <code>calculate_sla_credit</code>, <code>compare_provider_slas</code>) through our CORS-enabled action bridge (<code>callerOrigins: ["*"]</code>). Private vault data is never exposed to the bridge.
           </p>
         </div>
       </aside>
@@ -270,7 +270,7 @@
           <p class="eyebrow mono">LIVE IN-BROWSER NEURO SAN RUNTIME · BYOK PLUGGABLE INFERENCE</p>
           <h2 id="assistant-heading">Ask OutageBench Assistant</h2>
           <p>
-            Chat directly with the 4-agent browser runtime (`sla_concierge`, `uptime_auditor`, `incident_scribe`, `claim_sealer`) using your own LLM provider key (Otari, OpenRouter, OpenAI, Anthropic, Gemini, or local Ollama).
+            Chat directly with the 4-agent browser runtime (<code>sla_concierge</code>, <code>uptime_auditor</code>, <code>incident_scribe</code>, <code>claim_sealer</code>) using your own LLM provider key (Otari, OpenRouter, OpenAI, Anthropic, Gemini, or local Ollama).
           </p>
         </div>
         <p class="assistant-note">
