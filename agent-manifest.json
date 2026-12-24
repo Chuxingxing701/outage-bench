@@ -1,0 +1,88 @@
+{
+  "brand": "OutageBench SLA Assistant",
+  "networks": [
+    {
+      "name": "outage_bench",
+      "front_man": "sla_concierge",
+      "hocon": "./outage_bench.network.json",
+      "description": "Audit cloud and AI service outages, compute deterministic SLA credit tiers, manage incident timelines, seal SHA-256 claim dossiers with confirmation, and check public cloud pricing via Pricing Beacon.",
+      "tags": [
+        "open-agentic-web",
+        "mvp-0.3",
+        "finops",
+        "sla-audit",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Audit the current AWS us-east-1 outage in my workbench and explain why the overlap and maintenance minutes were deducted.",
+        "Compare SLA credit tiers across all 10 providers if a service has 90 minutes of qualifying downtime in November.",
+        "Load the Cloudflare Edge Routing scenario and add a 35-minute qualifying outage on 2026-11-20 from 12:00Z to 12:35Z.",
+        "Seal a SHA-256 SLA claim dossier for the current workbench under Jordan Kim (jordan@example.invalid).",
+        "Ask Pricing Beacon for current public cloud compute or AI model rate benchmarks without sharing my private monthly spend.",
+        "Can you submit this SLA claim directly into my AWS billing console for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pricing-beacon-hub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Pricing Beacon in allowed_peers after explicit visitor consent, plus page-local actions and public read-only bridge actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "outage_bench",
+    "front_man": "sla_concierge",
+    "available": false,
+    "reason": "This is a static browser-native Open Agentic Website bundle; cross-site peers call its read-only SLA engine through bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0b4f6c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "outage_bench",
+        "front_man": "sla_concierge",
+        "aliases": [
+          "outage_bench",
+          "sla_concierge"
+        ],
+        "url": "outage_bench"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "calculate_sla_credit",
+      "compare_provider_slas",
+      "load_preset_scenario",
+      "add_incident_event",
+      "seal_claim_dossier"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "outage_bench",
+  "front_man": "sla_concierge",
+  "available": false,
+  "reason": "This is a static browser-native Open Agentic Website bundle; cross-site peers call its read-only SLA engine through bridge/action-bridge.html."
+}

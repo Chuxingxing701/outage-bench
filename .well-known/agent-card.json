@@ -1,0 +1,42 @@
+{
+  "name": "OutageBench SLA Credit & Incident Postmortem Workbench",
+  "description": "Browser-native 4-agent Open Agentic Website (MVP Profile 0.3) for deterministic cloud/AI SLA credit auditing, overlap merging, privacy-preserving local spend calculation, and SHA-256 tamper-evident claim dossiers.",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/markdown", "application/json"],
+  "openAgenticWeb": {
+    "specProfile": "MVP-0.3",
+    "manifest": "./agent-manifest.json",
+    "network": "./outage_bench.network.json",
+    "frontAgent": "sla_concierge",
+    "bridge": "./bridge/action-bridge.html",
+    "sharedReadActions": [
+      "get_workbench_state",
+      "calculate_sla_credit",
+      "compare_provider_slas"
+    ]
+  },
+  "skills": [
+    {
+      "id": "audit-sla-credit",
+      "name": "Deterministic Cloud & AI SLA Credit Audit",
+      "description": "Merges overlapping outage windows, deducts planned maintenance, and computes monthly availability and credit tiers for 10 major cloud and AI providers."
+    },
+    {
+      "id": "compare-provider-slas",
+      "name": "10-Provider SLA Generosity Comparison",
+      "description": "Compares SLA breach thresholds and credit brackets across AWS, Cloudflare, Vercel, GCP, Stripe, OpenAI, Anthropic, GitHub, Supabase, and Fly.io."
+    },
+    {
+      "id": "seal-claim-dossier",
+      "name": "SHA-256 Tamper-Evident Claim Dossier Sealing",
+      "description": "Seals an audit-ready Markdown and JSON SLA claim dossier with Web Crypto SHA-256 hash chaining behind explicit browser confirmation."
+    }
+  ]
+}

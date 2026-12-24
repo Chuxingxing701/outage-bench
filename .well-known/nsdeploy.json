@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "outage_bench",
+      "front_man": "sla_concierge",
+      "aliases": [
+        "outage_bench",
+        "sla_concierge"
+      ],
+      "url": "outage_bench"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

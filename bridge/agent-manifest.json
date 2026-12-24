@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "outage_bench"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

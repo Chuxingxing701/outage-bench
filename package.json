@@ -1,0 +1,26 @@
+{
+  "name": "outagebench-agentic-web",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "OutageBench — Open Agentic SLA Credit & Incident Postmortem Workbench conforming to Open Agentic Web MVP Profile 0.3.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "verify": "node scripts/verify-protocol.mjs"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "neuro-san",
+    "sla",
+    "finops",
+    "postmortem",
+    "a2a",
+    "byok",
+    "browser-agents"
+  ]
+}

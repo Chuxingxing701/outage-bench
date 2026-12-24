@@ -1,0 +1,34 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Vary: Origin
+
+/outage_bench.network.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Vary: Origin
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Vary: Origin
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Vary: Origin
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Vary: Origin
+
+/bridge/*
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: frame-ancestors *
+
+/runtime/*
+  Access-Control-Allow-Origin: *
+
+/js/*
+  Access-Control-Allow-Origin: *

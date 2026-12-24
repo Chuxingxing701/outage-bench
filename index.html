@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutageBench — Open Agentic SLA Credit &amp; Incident Workbench</title>
+  <meta name="description" content="Browser-native Open Agentic Website (MVP Profile 0.3) that audits cloud and AI service outages, computes deterministic SLA credits locally without leaking billing data, and seals SHA-256 claim dossiers.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/simulation.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="brand-mark">
+        <div>
+          <div class="brand-title-row">
+            <h1>OutageBench</h1>
+            <span class="proto-pill mono">OAW MVP 0.3</span>
+            <span class="proto-pill mono" id="workbench-version-badge">State v1</span>
+          </div>
+          <p class="brand-sub">Browser-Local SLA Credit Auditor &amp; Tamper-Evident Incident Dossier Workbench</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="privacy-indicator" title="Monthly spend, account mask, and internal incident notes remain strictly inside browser memory (deny-by-default sly_data).">
+          <span class="dot-live"></span> Local Vault · Zero Server Storage
+        </span>
+        <a href="#assistant" class="btn-primary-link">Jump to Live Agent Chat ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-strip" aria-label="Product overview">
+      <div class="hero-copy">
+        <p class="eyebrow mono">FLIGHT-RECORDER PRECISION · 4-AGENT NEURO SAN NETWORK · ZERO-KEY WORKBENCH + BYOK RUNTIME</p>
+        <h2>Recover cloud &amp; AI SLA credits without uploading your billing data to anyone.</h2>
+        <p class="hero-lead">
+          Deterministic code merges overlapping outage alerts, strips excluded planned maintenance, computes exact monthly availability across 10 cloud/AI SLA schedules, and seals Web Crypto SHA-256 claim dossiers directly in your browser tab.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <div class="spec-chip">
+          <span class="spec-k mono">NETWORK</span>
+          <span class="spec-v">4 Neuro SAN Agents</span>
+        </div>
+        <div class="spec-chip">
+          <span class="spec-k mono">PEER LINKING</span>
+          <span class="spec-v">Pricing Beacon (Consent Card)</span>
+        </div>
+        <div class="spec-chip">
+          <span class="spec-k mono">OPEN BRIDGE</span>
+          <span class="spec-v">3 Public Read Actions (`*`)</span>
+        </div>
+        <div class="spec-chip">
+          <span class="spec-k mono">PRIVACY</span>
+          <span class="spec-v">Deny-by-Default `sly_data`</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <!-- LEFT COLUMN: Deterministic Zero-Key SLA Workbench -->
+      <section class="panel workbench-panel" aria-labelledby="workbench-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="workbench-heading">Deterministic SLA Credit Workbench</h2>
+            <p class="panel-sub">Works immediately with zero API keys. Every control below shares the exact same validated operations as the AI agents.</p>
+          </div>
+          <a id="official-sla-link" class="sla-doc-link" href="https://aws.amazon.com/compute/sla/" target="_blank" rel="noopener noreferrer">Official SLA Terms ↗</a>
+        </div>
+
+        <div class="preset-bar">
+          <span class="bar-label mono">LOAD SCENARIO</span>
+          <div id="preset-buttons" class="preset-chips"></div>
+        </div>
+
+        <div class="context-controls">
+          <label class="field">
+            <span>Cloud / AI Provider (10 Public SLA Schedules)</span>
+            <select id="provider-select"></select>
+          </label>
+          <label class="field">
+            <span>Billing Month (UTC)</span>
+            <input id="billing-month" type="month" value="2026-11">
+          </label>
+        </div>
+
+        <!-- KPI Telemetry Strip -->
+        <div class="kpi-grid" aria-live="polite">
+          <article class="kpi-card">
+            <span class="kpi-label mono">OBSERVED UPTIME</span>
+            <strong class="kpi-val mono" id="metric-uptime">—</strong>
+            <span class="kpi-sub" id="metric-commitment">SLA commitment —</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label mono">EFFECTIVE DOWNTIME</span>
+            <strong class="kpi-val mono" id="metric-downtime">—</strong>
+            <span class="kpi-sub" id="metric-downtime-sub">—</span>
+          </article>
+          <article class="kpi-card" id="metric-tier-card" data-breached="false">
+            <span class="kpi-label mono">SLA CREDIT TIER</span>
+            <strong class="kpi-val mono" id="metric-tier">—</strong>
+            <span class="kpi-sub" id="metric-tier-sub">—</span>
+          </article>
+          <article class="kpi-card kpi-highlight">
+            <span class="kpi-label mono">ESTIMATED RECOVERY</span>
+            <strong class="kpi-val mono" id="metric-credit">—</strong>
+            <span class="kpi-sub" id="metric-deadline">File by —</span>
+          </article>
+        </div>
+
+        <!-- Signature Element: 30-Day Flight-Recorder SVG Telemetry Strip -->
+        <div class="svg-frame" id="telemetry-svg-mount"></div>
+
+        <!-- Local-Only Private Vault -->
+        <div class="vault-box">
+          <div class="vault-head">
+            <h3>Browser-Local Private Vault</h3>
+            <span class="vault-tag mono">SLY_DATA · NEVER SENT TO PEERS</span>
+          </div>
+          <div class="vault-grid">
+            <label class="field">
+              <span>Monthly Affected Spend ($ USD)</span>
+              <input id="vault-spend" type="number" min="0" step="50" value="18500">
+            </label>
+            <label class="field">
+              <span>Account Reference Mask</span>
+              <input id="vault-account" type="text" maxlength="64" value="AWS-ACCT-****-4821">
+            </label>
+          </div>
+          <label class="field">
+            <span>Internal Postmortem Notes (Redacted by Default in Sealed Claims)</span>
+            <textarea id="vault-notes" rows="2"></textarea>
+          </label>
+        </div>
+
+        <!-- Event Ledger & Manual Add Form -->
+        <div class="ledger-block">
+          <div class="section-row">
+            <h3>Incident &amp; Maintenance Ledger</h3>
+            <span class="muted-note">Overlapping alerts are automatically merged to prevent double-counting.</span>
+          </div>
+          <ul id="event-list" class="event-list"></ul>
+
+          <details class="add-event-disclosure">
+            <summary>+ Add Custom Outage or Maintenance Window</summary>
+            <form id="add-event-form" class="inline-form">
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Incident Title</span>
+                  <input name="title" type="text" required maxlength="140" placeholder="e.g. Regional API Gateway HTTP 503">
+                </label>
+                <label class="field">
+                  <span>Classification</span>
+                  <select name="classification">
+                    <option value="qualifying_outage">Qualifying Outage (counts toward SLA)</option>
+                    <option value="planned_maintenance">Planned Maintenance (excluded)</option>
+                    <option value="excluded_force_majeure">Force Majeure / Customer Error (excluded)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Start UTC (ISO-8601)</span>
+                  <input name="startIso" type="text" required value="2026-11-22T10:00:00Z">
+                </label>
+                <label class="field">
+                  <span>End UTC (ISO-8601)</span>
+                  <input name="endIso" type="text" required value="2026-11-22T11:15:00Z">
+                </label>
+              </div>
+              <label class="field">
+                <span>Evidence URL / Alarm ID</span>
+                <input name="evidenceRef" type="text" maxlength="220" placeholder="https://status.example.com/incidents/123">
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Add Event to Ledger</button>
+                <span id="event-form-feedback" class="feedback-line"></span>
+              </div>
+            </form>
+          </details>
+        </div>
+
+        <!-- Direct SHA-256 Dossier Sealing -->
+        <div class="seal-block">
+          <h3>Tamper-Evident SHA-256 Claim Dossier</h3>
+          <form id="seal-dossier-form" class="inline-form">
+            <div class="form-row-2">
+              <label class="field">
+                <span>Claimant Name</span>
+                <input name="claimantName" type="text" required maxlength="80" value="Jordan Kim">
+              </label>
+              <label class="field">
+                <span>Claimant Email</span>
+                <input name="claimantEmail" type="email" required maxlength="120" value="jordan.kim@example.invalid">
+              </label>
+            </div>
+            <label class="checkbox-line">
+              <input name="includePrivateNotes" type="checkbox">
+              <span>Include internal postmortem notes inside the local dossier (unchecked = redacted)</span>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Seal SHA-256 Claim Dossier</button>
+              <span id="seal-status" class="feedback-line mono"></span>
+            </div>
+          </form>
+          <div id="dossier-output" class="dossier-output"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Protocol Observatory & Guided Zero-Key Walkthrough -->
+      <aside class="panel observatory-panel" aria-labelledby="observatory-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="observatory-heading">Agentic Protocol Observatory</h2>
+            <p class="panel-sub">Inspect the live MVP Profile 0.3 artifacts and watch the 4-agent workflow without entering an API key.</p>
+          </div>
+          <button type="button" id="btn-copy-network-url" class="btn-secondary">Copy Peer Network URL</button>
+        </div>
+
+        <div class="svg-frame" id="topology-svg-mount"></div>
+
+        <div class="sim-deck">
+          <div class="sim-head">
+            <div>
+              <h3>Guided Agent Walkthrough</h3>
+              <p class="muted-note">Local deterministic simulation (no LLM key required) showing tool grounding, `sly_data` egress blocking, peer consent, and SHA-256 sealing.</p>
+            </div>
+            <button type="button" id="btn-guided-sim" class="btn-primary">Play Guided Walkthrough</button>
+          </div>
+          <ol id="sim-log" class="sim-log">
+            <li class="sim-placeholder">Press "Play Guided Walkthrough" to trace a 5-step multi-agent SLA audit, privacy firewall check, and SHA-256 seal in real time.</li>
+          </ol>
+        </div>
+
+        <div class="artifact-inspector">
+          <div class="section-row">
+            <h3>Live Published Protocol Files</h3>
+            <span class="mono muted-note">CORS: *</span>
+          </div>
+          <div class="artifact-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-artifact-tab="manifest">agent-manifest.json</button>
+            <button type="button" class="tab-btn" data-artifact-tab="network">outage_bench.network.json</button>
+            <button type="button" class="tab-btn" data-artifact-tab="a2a">.well-known/agent-card.json</button>
+            <button type="button" class="tab-btn" data-artifact-tab="bridge">bridge-actions.js</button>
+          </div>
+          <pre id="artifact-viewer-code" class="artifact-code mono">Loading…</pre>
+        </div>
+
+        <div class="interop-card">
+          <h3>Call OutageBench From Your Agent Site</h3>
+          <p class="muted-note">
+            Any Open Agentic Website can invoke OutageBench's public read-only SLA engine (`get_workbench_state`, `calculate_sla_credit`, `compare_provider_slas`) through our CORS-enabled action bridge (`callerOrigins: ["*"]`). Private vault data is never exposed to the bridge.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- LIVE OPEN AGENTIC WEB BROWSER RUNTIME SECTION -->
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <div>
+          <p class="eyebrow mono">LIVE IN-BROWSER NEURO SAN RUNTIME · BYOK PLUGGABLE INFERENCE</p>
+          <h2 id="assistant-heading">Ask OutageBench Assistant</h2>
+          <p>
+            Chat directly with the 4-agent browser runtime (`sla_concierge`, `uptime_auditor`, `incident_scribe`, `claim_sealer`) using your own LLM provider key (Otari, OpenRouter, OpenAI, Anthropic, Gemini, or local Ollama).
+          </p>
+        </div>
+        <p class="assistant-note">
+          Your chat messages and page tool results go only to the LLM provider you configure below. Your API key stays strictly in your browser and is never sent to OutageBench or peer sites. Irreversible dossier sealing always prompts for your explicit browser confirmation first.
+        </p>
+      </div>
+
+      <p id="assistant-status" role="status">
+        Connecting the browser runtime… If this message stays, the assistant could not load. The deterministic SLA workbench above remains fully usable.
+      </p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OutageBench · Open Agentic Web Challenge (MVP Profile 0.3) · MIT License</span>
+      <span class="mono">Zero Server LLM Cost · Web Crypto SHA-256 · Cross-Origin Action Bridge</span>
+    </div>
+  </footer>
+</body>
+</html>
